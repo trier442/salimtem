@@ -821,7 +821,8 @@
     }
     body.appendChild(priceRow);
 
-    if (!item.coupang || !item.naver) {
+    /* 제휴 링크가 하나도 없을 때만 '등록 예정' 배지 — 한쪽이라도 등록되면 해당 버튼만 비활성으로 남김 */
+    if (!item.coupang && !item.naver) {
       var pendingRow = el('div', 'pending-row');
       pendingRow.appendChild(el('span', 'pending-badge', '제휴 링크 등록 예정'));
       body.appendChild(pendingRow);
